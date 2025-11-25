@@ -1,0 +1,268 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(6, 6, 49);
+  margin: 20px;
+  padding: 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* Grids */
+.grid-container {
+  display: grid;
+  grid-template-areas:
+    "head head head head head"
+    "search search search search search"
+    "left left left right right"
+    "stat stat stat right right"
+    "daily daily daily right right";
+  grid-template-rows: 100px 200px 400px 120px auto;
+  gap: 20px;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+#header,
+#search-box,
+#left-box,
+#stats,
+#daily,
+#right-box {
+  color: azure;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+#header {
+  grid-area: head;
+}
+
+#search-box {
+  grid-area: search;
+}
+
+#left-box {
+  grid-area: left;
+  padding: 0;
+}
+
+#stats {
+  grid-area: stat;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+#daily {
+  grid-area: daily;
+  display: flex;
+  flex-direction: column;
+}
+
+#right-box {
+  grid-area: right;
+  background-color: #36384361;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  height: 40px;
+}
+
+select {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Search */
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.search h1 {
+  text-align: center;
+  font-size: 32px;
+}
+
+input {
+  height: 50px;
+  width: 400px;
+  max-width: 100%;
+  background: transparent;
+  border: 1px solid white;
+  padding: 12px;
+  border-radius: 16px;
+  color: white;
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+button {
+
+  padding: 12px 32px;
+  background-color: #5b6ef8;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #4a5dd8;
+}
+
+/* Main Card */
+.main-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.main-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.country {
+  position: absolute;
+  top: 150px;
+  left: 50px;
+}
+
+.country h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.country p {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.deg {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+}
+
+.degree {
+  font-size: 80px;
+  font-weight: 300;
+}
+
+/* Stats */
+.stat {
+  flex: 1;
+  background-color: rgba(58, 58, 69, 0.5);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat p:first-child {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Daily Forecast */
+.dailys h1 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.days-container {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+}
+
+.day {
+  background-color: rgba(58, 58, 69, 0.5);
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.day img {
+  width: 40px;
+  height: 40px;
+}
+
+.day p {
+  font-size: 14px;
+}
+
+/* Hourly Forecast */
+.hourly-forecast {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.hourly-forecast h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.hour {
+  background-color: rgba(58, 58, 69, 0.5);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hour p {
+  font-size: 16px;
+}
+@media (max-width: 1024px) {
+  .grid-container {
+    grid-template-areas:
+      "head head head"
+      "search search search"
+      "left left left"
+      "stat stat stat"
+      "daily daily daily"
+      "right right right";
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+  }
+}
